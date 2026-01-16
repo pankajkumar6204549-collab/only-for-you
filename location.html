@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Only for You ❤️</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 350px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #ccc;
+    }
+
+    #output {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Do you love me? ❤️</h2>
+  <p>i hope you say yes 🥺.</p>
+
+  <button class="yes" onclick="getLocation()">Yes 😘</button>
+  <button class="no" onclick="decline()">No 💔</button>
+
+  <div id="output"></div>
+</div>
+
+<script>
+  const output = document.getElementById("output");
+
+  function getLocation() {
+    if (!navigator.geolocation) {
+      output.innerHTML = "Geolocation is not supported by your browser.";
+      return;
+    }
+
+    output.innerHTML = "Getting your location... 📍";
+
+    navigator.geolocation.getCurrentPosition(
+      showPosition,
+      showError,
+      { enableHighAccuracy: true, timeout: 5000 }
+    );
+  }
+
+  function showPosition(position) {
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+
+    output.innerHTML = `
+      <strong>I found you 😍</strong><br>
+      Latitude: ${lat.toFixed(5)}<br>
+      Longitude: ${lon.toFixed(5)}<br>
+      <a target="_blank"
+         href="https://www.google.com/maps?q=${lat},${lon}">
+         View on Google Maps 🌍
+      </a>
+    `;
+  }
+
+  function showError(error) {
+    const messages = {
+      1: "You denied location access ❌",
+      2: "Location unavailable 😕",
+      3: "Request timed out ⏱️"
+    };
+    output.innerHTML = messages[error.code] || "Something went wrong.";
+  }
+
+  function decline() {
+    output.innerHTML = "That’s okay… I still care 💕";
+  }
+</script>
+
+</body>
+</html>
